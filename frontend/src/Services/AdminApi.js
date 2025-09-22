@@ -1,0 +1,14 @@
+import { AdminInstances } from "../Axios/AdminInstances";
+
+export const addProduct = async (values) => {
+    try{
+        const response = await AdminInstances.post('/addproduct', {...values});
+        console.log('response:', response.data);
+        return response.data;
+        
+    } catch(error){
+        console.error('Error:', error);
+        console.log('Error m=message :', error.message);
+        throw error;   
+    }
+};

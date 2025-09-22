@@ -1,0 +1,37 @@
+.collage-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 280px;
+  gap: 10px;
+  padding: 0px;
+}
+
+.collage-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.collage-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  object-position: top;
+}
+
+/* .collage-item img:hover {
+  transform: scale(1.1);
+} */
+.collage-item.large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.collage-item.tall {
+  grid-row: span 2;
+}
+
+.collage-item.wide {
+  grid-column: span 2;
+}

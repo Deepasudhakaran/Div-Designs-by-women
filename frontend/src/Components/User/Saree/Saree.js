@@ -1,0 +1,52 @@
+import React, { useState, useEffect } from 'react'
+import './Saree.css'
+import { getproductlist } from '../../../Services/UserApi';
+import { useNavigate } from 'react-router-dom';
+
+const Saree = () => {
+  const [productList, setproductList] = useState([]);
+  const navigate = useNavigate();
+
+  const fetchProductList = async () => {
+    try {
+      const response = await getproductlist();
+
+      // if API returns { products: [...] }
+      if (response && response.products) {
+        setproductList(response.products);
+      } else if (Array.isArray(response)) {
+        // if API directly returns array
+        setproductList(response);
+      } else {
+        console.error('Product list not available :', response);
+      }
+    } catch (error) {
+      console.error('Error fetching post list:', error.message);
+
+    }
+  };
+  useEffect(() => {
+    fetchProductList()
+  }, []);
+  const handleCardClick = () => {
+    navigate('/productdetails')
+  }
+  return (
+    <div>
+      <h1 className='saree-header'>Sarees</h1>
+      <section class="saree-section">
+        {productList.map((product) => (
+          <div key={product._id} className="saree-card"
+            onClick={() => handleCardClick(product._id)}
+            style={{ cursor: 'pointer' }}>
+            <img src={product.imageUrl} alt={product.title} />
+            <h3>{product.title}</h3>
+            <p className="price">From Rs. {product.price}</p>
+          </div>
+        ))}
+      </section>
+    </div>
+  )
+}
+
+export default Saree

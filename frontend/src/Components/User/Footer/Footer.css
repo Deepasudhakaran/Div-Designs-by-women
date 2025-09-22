@@ -1,0 +1,133 @@
+.footer {
+  background-color: #111;
+  color: #fff;
+  padding: 40px 20px;
+  font-family: 'Segoe UI', sans-serif;
+
+}
+
+.footer h1,
+.footer h2 {
+  margin-bottom: 15px;
+  color: #f0a500;
+  font-size: 20px;
+  text-align: left;
+}
+
+.footer-address p {
+  margin: 5px 0;
+  font-size: 16px;
+  line-height: 2;
+  text-align: left;
+  color: #b8b7b7
+}
+
+.subscribe {
+  text-align: center;
+  margin-bottom: 40px;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.subscribe input {
+  padding: 10px;
+  border: none;
+  border-radius: 5px 0 0 5px;
+  width: 250px;
+  font-size: 14px;
+}
+
+.subscribe-button {
+  padding: 10px 20px;
+  border: none;
+  background-color: #f0a500;
+  color: #111;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 0 5px 5px 0;
+  transition: background 0.3s ease;
+}
+
+.subscribe-button:hover {
+  background-color: #d18d00;
+}
+
+.container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.footer-section,
+.footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  line-height: 30px;
+
+}
+
+.footer-section ul li a{
+  margin: 8px 0;
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  text-align: left;
+  text-decoration: none;
+  color:  #b8b7b7;
+}
+
+.footer-section ul li a:hover {
+  color: #f0a500;
+}
+
+.footer button {
+  margin: 5px;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  background-color: #333;
+  color: #fff;
+  transition: background 0.3s ease;
+}
+
+.footer button:hover {
+  background-color: #f0a500;
+  color: #111;
+}
+
+.footer hr {
+  border: 0;
+  border-top: 1px solid #444;
+  margin: 20px 0;
+}
+
+.footer>div:last-child {
+  text-align: center;
+  font-size: 16px;
+  color: #b8b7b7;
+}
+
+.social-icons {
+  margin-top: 10px;
+}
+
+.footer-last {
+  text-align: center;
+
+}
+
+.social-icons a {
+  display: inline-block;
+  margin: 0 8px;
+  font-size: 24px;
+  color: #fff;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #f0a500;
+}
