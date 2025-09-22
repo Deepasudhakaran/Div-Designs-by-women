@@ -28,9 +28,10 @@ const Saree = () => {
   useEffect(() => {
     fetchProductList()
   }, []);
-  const handleCardClick = () => {
-    navigate('/productdetails')
-  }
+  const handleCardClick = (id) => {
+    navigate(`/products/${id}`);
+  };
+
   return (
     <div>
       <h1 className='saree-header'>Sarees</h1>

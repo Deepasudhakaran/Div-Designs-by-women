@@ -24,7 +24,7 @@ const Userrouter = () => {
         <Route path='/' element={<HomePage />} />
         <Route path='/Collections' element={<CollectionPage />} />
         <Route path='/saree' element={<Saree />} />
-        <Route path='/productdetails' element={<ProductDetails />} />
+        <Route path='/products/:id' element={<ProductDetails />} />
         <Route path='/Privacy-policy' element={<PrivacypolicyPage />} />
         <Route path='/refund-policy' element={<RefundpolicyPage />} />
         <Route path='/shipping-policy' element={<ShippingPolicyPage />} />

@@ -32,11 +32,12 @@ export const getproductlist = async() =>{
     }
 };
 
-export const getProductDetails = async(id) =>{
-    try{
-        const response = await UserIntances.get('/getproductDetals');
-        return response.data;
-    } catch (error){
-        throw error;
-    }
+export const getProductDetails = async (id) => {
+  try {
+    const response = await UserIntances.get(`/products/${id}`);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
 };
+

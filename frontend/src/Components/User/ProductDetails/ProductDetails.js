@@ -1,10 +1,11 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import './ProductDetails.css'
 import { getProductDetails } from '../../../Services/UserApi';
 import { useParams } from 'react-router-dom';
 
 const ProductDetails = () => {
     const [mainImage, setMainImage] = useState("/images/dress1.jpg"); // default image
+    const [productDetails, setProductDetails] = useState({});
     const thumbnails = [
         "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSHBa5IJ7N1dMo_TOVu1dtZKvxP3yW3aH_MRToZ0ZFB8LNWPH5LXbGezC01qqBfJxrhmJ_UrGTWVCwmFEdDK9AFsax_pdgVRJwo7l8W-rGECqpQTSmy0nqdYA",
         "/images/dress2.jpg",
@@ -16,18 +17,26 @@ const ProductDetails = () => {
     const [quantity, setQuantity] = useState(1);
 
     const fetchProductDetails = async () => {
-        try{
-            const response =  await getProductDetails(id);
-            
-        } catch(error){
-            console.error('Error fetching post list :', error.message);
-            
+        try {
+            const response = await getProductDetails(id);
+            if (response && response.details) {
+                setProductDetails(response.details);
+            } else {
+                console.error("Details not available:", response);
+            }
+        } catch (error) {
+            console.error("Error fetching product details:", error.message);
         }
-    }
+    };
+
+    useEffect(() => {
+        fetchProductDetails();
+    }, [id]);
+
+
     return (
         <div>
             <div className="product-page">
-                {/* LEFT SIDE IMAGE SECTION */}
                 <div className="image-section">
                     <img src='https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSHBa5IJ7N1dMo_TOVu1dtZKvxP3yW3aH_MRToZ0ZFB8LNWPH5LXbGezC01qqBfJxrhmJ_UrGTWVCwmFEdDK9AFsax_pdgVRJwo7l8W-rGECqpQTSmy0nqdYA' alt="Product" className="main-image" />
                     <div className="thumbnail-row">
@@ -42,13 +51,11 @@ const ProductDetails = () => {
                         ))}
                     </div>
                 </div>
-
-                {/* RIGHT SIDE DETAILS SECTION */}
                 <div className="details-section">
-                    <h4>WARDROBE BY MEENU</h4>
-                    <h2>Amaira</h2>
+                    <h4>WARDROBE BY DEEPU</h4>
+                    <h2>{productDetails.title}</h2>
                     <p className="price">
-                        <span className="old">Rs. 2299.00</span> Rs. 2049.00{" "}
+                        <span className="old">Rs. {productDetails.price}</span> Rs. 2049.00{" "}
                         <span className="sale">Sale</span>
                     </p>
                     <p className="tax">Taxes included. Shipping calculated at checkout.</p>
@@ -62,6 +69,10 @@ const ProductDetails = () => {
                             </button>
                         ))}
                     </div>
+                    <p>
+                        <span className="label">Color :</span>
+                        <span > {productDetails.color}</span>
+                    </p>
 
                     {/* QUANTITY */}
                     <p className="label">Quantity</p>
@@ -73,13 +84,11 @@ const ProductDetails = () => {
                         <button onClick={() => setQuantity(quantity + 1)}>+</button>
                     </div>
 
-                    {/* SHIPPING INFO */}
                     <ul className="shipping-info">
                         <li>📦 Dispatch in 8 Working Day's</li>
                         <li>⚡ Express Dispatch Available</li>
                     </ul>
 
-                    {/* BODY MEASUREMENTS */}
                     <div className="measurements">
                         <p>Body measurements (Optional)</p>
                         <div className="measure-grid">
@@ -91,11 +100,9 @@ const ProductDetails = () => {
                         </div>
                     </div>
 
-                    {/* ACTION BUTTONS */}
                     <button className="add-cart">Add to cart</button>
                     <button className="buy-now">Buy it now</button>
 
-                    {/* ACCORDION SECTION */}
                     <div className="accordion">
                         <details>
                             <summary>
@@ -134,8 +141,6 @@ const ProductDetails = () => {
                     </div>
                 </div>
             </div>
-
-
         </div>
     )
 }

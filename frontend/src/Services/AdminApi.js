@@ -12,3 +12,12 @@ export const addProduct = async (values) => {
         throw error;   
     }
 };
+
+export const getuserlist = async () =>{
+    try{
+        const response = await AdminInstances.get('/users');
+        return response.data;
+    } catch (error) {
+        throw error;
+    }
+}
