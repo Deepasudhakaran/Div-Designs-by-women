@@ -11,7 +11,6 @@ const Saree = () => {
     try {
       const response = await getproductlist();
 
-      // if API returns { products: [...] }
       if (response && response.products) {
         setproductList(response.products);
       } else if (Array.isArray(response)) {

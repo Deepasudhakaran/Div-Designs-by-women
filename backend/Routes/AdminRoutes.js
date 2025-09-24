@@ -5,5 +5,7 @@ const adminController = require('../Controllers/AdminController');
 
 router.post('/addproduct', adminController.addProduct)
 
-router.get('/users', adminController.getuserList)
+router.get('/users', adminController.getuserList);
+router.get('/getproducts', adminController.getAdminProductList)
+
 module.exports = router;  

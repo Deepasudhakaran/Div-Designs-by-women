@@ -20,7 +20,7 @@ const Navbar = () => {
           <Link to={'/'}>HOME</Link>
         </li>
         <li>
-          <Link to={'/'}>ABOUT</Link>
+          <Link to={'/about'}>ABOUT</Link>
         </li>
         <li>
           <Link to='/collections'>SHOP</Link>

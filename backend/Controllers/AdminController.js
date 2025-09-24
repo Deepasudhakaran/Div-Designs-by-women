@@ -1,4 +1,5 @@
 
+const ProductModel = require('../Models/Product.model');
 const productModel = require('../Models/Product.model');
 const UserRegisterModel = require('../Models/UserRegister.model');
 
@@ -50,4 +51,16 @@ exports.getuserList = async (req, res) =>{
         console.error('error fetching user list :', error.message);
         res.status(500).json({message:'Internal server error'})
     }
+};
+
+
+exports.getAdminProductList = async (req, res) =>{
+  try{
+    const products = await ProductModel.find();
+    res.status(200).json({ products})
+  }catch{
+    console.error('Error fetching product list :', error.message);
+    res.status(500).json({message :'Internal Server Error'})
+    
+  }
 };

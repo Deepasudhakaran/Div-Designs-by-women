@@ -1,9 +1,15 @@
 import React from 'react'
 import './Collection.css'
+import { useNavigate } from 'react-router-dom'
 const Collection = () => {
+
+  const navigate = useNavigate();
+  const handlesareeclick = () => {
+    navigate('/saree')
+  }
   return (
     <div>
-        <h1 className='collection-head'>Collections</h1>
+      <h1 className='collection-head'>Collections</h1>
       <section class="collection-section">
         <div class="collection-card">
           <img src="https://assets.myntassets.com/dpr_1.5,q_30,w_400,c_limit,fl_progressive/assets/images/2024/OCTOBER/21/6yluxQL3_d01b23632c1c409ba30c65d6ecb9ca15.jpg" alt="Anika" />
@@ -39,10 +45,13 @@ const Collection = () => {
           <h2>Onam Dresses</h2>
         </div>
 
-        <div class="collection-card">
-          <img src="https://gillori.com/cdn/shop/files/GilloriStripedKurtawithPalazzo.jpg?v=1744539702&width=1080" alt="Mia" />
-          <h2>Saree</h2>
+        <div onClick={() => handlesareeclick()}>
+          <div class="collection-card">
+            <img src="https://gillori.com/cdn/shop/files/GilloriStripedKurtawithPalazzo.jpg?v=1744539702&width=1080" alt="Mia" />
+            <h2>Saree</h2>
+          </div>
         </div>
+
       </section>
     </div>
   )

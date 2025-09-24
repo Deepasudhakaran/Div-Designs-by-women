@@ -79,6 +79,7 @@ const Addproduct = () => {
                 <h1>Add New Product</h1>
                 <form className="product-form" onSubmit={formik.handleSubmit}>
                     {/* Image URL */}
+                    <label>Image1</label>
                     <input
                         type="text"
                         name="imageUrl"
@@ -93,6 +94,7 @@ const Addproduct = () => {
 
                     {/* Brand & Title */}
                     <div className="row">
+                        <label>Brand</label>
                         <input
                             type="text"
                             name="brand"
@@ -104,6 +106,8 @@ const Addproduct = () => {
                         {formik.touched.brand && formik.errors.brand && (
                             <div className="error-message">{formik.errors.brand}</div>
                         )}
+
+                        <label>Title</label>
                         <input
                             type="text"
                             name="title"
@@ -119,6 +123,7 @@ const Addproduct = () => {
 
                     {/* Color & Quantity */}
                     <div className="row">
+                        <label>Color</label>
                         <input
                             type="text"
                             name="color"
@@ -130,6 +135,7 @@ const Addproduct = () => {
                         {formik.touched.color && formik.errors.color && (
                             <div className="error-message">{formik.errors.color}</div>
                         )}
+                        <label>Quantity</label>
                         <input
                             type="number"
                             name="quantity"
@@ -145,6 +151,7 @@ const Addproduct = () => {
 
                     {/* Price, Discounted Price, Discount % */}
                     <div className="row">
+                        <label>Price</label>
                         <input
                             type="number"
                             name="price"
@@ -156,6 +163,7 @@ const Addproduct = () => {
                         {formik.touched.price && formik.errors.price && (
                             <div className="error-message">{formik.errors.price}</div>
                         )}
+                        <label>Discountprice</label>
                         <input
                             type="number"
                             name="discountedPrice"
@@ -167,6 +175,8 @@ const Addproduct = () => {
                         {formik.touched.discountedPrice && formik.errors.discountedPrice && (
                             <div className="error-message">{formik.errors.discountedPrice}</div>
                         )}
+
+                        <label>discountpercentage</label>
                         <input
                             type="number"
                             name="discountPercentage"
@@ -182,6 +192,7 @@ const Addproduct = () => {
 
                     {/* Categories */}
                     <div className="row">
+                        <label>topCategory</label>
                         <select
                             name="topCategory"
                             value={formik.values.topCategory}
@@ -196,7 +207,7 @@ const Addproduct = () => {
                             <div className="error-message">{formik.errors.topCategory}</div>
                         )}
 
-
+                        <label>secondCategory</label>
                         <select
                             name="secondCategory"
                             value={formik.values.secondCategory}
@@ -211,6 +222,7 @@ const Addproduct = () => {
                             <div className="error-message">{formik.errors.secondCategory}</div>
                         )}
 
+                        <label>thirdCategory</label>
                         <select
                             name="thirdCategory"
                             value={formik.values.thirdCategory}
@@ -226,7 +238,8 @@ const Addproduct = () => {
                         )}
                     </div>
 
-                    {/* Description */}
+                 
+                    <label>Description</label>
                     <textarea
                         name="description"
                         placeholder="Description"
@@ -238,8 +251,9 @@ const Addproduct = () => {
                         <div className="error-message">{formik.errors.description}</div>
                     )}
 
-                    {/* Sizes */}
+
                     <div className="row">
+                        <label>SizeS</label>
                         <input
                             type="number"
                             name="sizeS"
@@ -250,6 +264,7 @@ const Addproduct = () => {
                         {formik.touched.sizeS && formik.errors.sizeS && (
                             <div className="error-message">{formik.errors.sizeS}</div>
                         )}
+                        <label></label>
                         <input
                             type="number"
                             name="sizeM"

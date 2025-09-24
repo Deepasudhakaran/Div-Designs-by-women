@@ -21,3 +21,12 @@ export const getuserlist = async () =>{
         throw error;
     }
 }
+
+export const getproducs = async() =>{
+    try{
+        const response = await AdminInstances.get('/getproducts');
+        return response.data;
+    } catch (error){
+        throw error;
+    }
+};

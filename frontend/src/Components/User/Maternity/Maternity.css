@@ -1,0 +1,44 @@
+.maternity-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 25px;
+  margin: 50px;
+}
+
+.maternity-header{
+    text-align: left;
+    margin: 50px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+.maternity-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.maternity-card:hover {
+  transform: translateY(-8px);
+}
+
+.maternity-card img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+}
+
+.maternity-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 15px 0 5px;
+}
+
+.maternity-card .price {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 15px;
+}

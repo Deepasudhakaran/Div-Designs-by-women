@@ -19,7 +19,11 @@
   flex-direction: column;
   gap: 15px;
 }
-
+.product-form label{
+  font-size: 14px;
+      margin-bottom: 5px;
+      color: #333;
+}
 .product-form input,
 .product-form select,
 .product-form textarea {
