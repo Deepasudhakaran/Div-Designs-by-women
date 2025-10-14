@@ -6,18 +6,18 @@
 }
 
 .product-heading {
-      text-align: left;
-    margin-top: 40px;
-    font-size: 40px;
-
-    margin-bottom: -50px;
-    margin: 60px 60px 20px;
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  text-align: left;
+  margin-top: 40px;
+  font-size: 40px;
+  margin-bottom: -50px;
+  margin: 60px 60px 20px;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 }
+
 .product-card {
   background: #fff;
   border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
   overflow: hidden;
   text-align: center;
   transition: transform 0.3s ease;
@@ -26,13 +26,9 @@
 
 .product-card:hover {
   transform: translateY(-8px);
-    transform: scale(1.1);
-   
-}
-/* .collage-item img:hover {
   transform: scale(1.1);
-} */
 
+}
 .product-card img {
   width: 100%;
   height: 320px;
@@ -49,4 +45,17 @@
   font-size: 16px;
   color: #555;
   margin-bottom: 15px;
+}
+
+
+.arrival-button {
+  color: #fdf9f9;
+  border-radius: 5px;
+  background-color: #555;
+  padding: 14px;
+  width: 100px;
+}
+
+.arrival-button:hover {
+  background-color: rgb(50, 48, 48);
 }

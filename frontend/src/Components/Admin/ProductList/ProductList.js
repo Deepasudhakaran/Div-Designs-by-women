@@ -14,7 +14,6 @@ const ProductList = () => {
       if (response && response.products) {
         setproductList(response.products);
       } else if (Array.isArray(response)) {
-        // if API directly returns array
         setproductList(response);
       } else {
         console.error('Product list not available :', response);
@@ -28,7 +27,7 @@ const ProductList = () => {
     fetchProductList()
   }, []);
   const handleCardClick = (id) => {
-    navigate(`/products/${id}`);
+    navigate(`/productDetails/${id}`);
   };
   return (
     <div>
@@ -37,8 +36,9 @@ const ProductList = () => {
         <table className='product-table'>
           <thead>
             <tr>
+              <th>No </th>
               <th>Image</th>
-              <th>Title</th>
+              <th>Brand</th>
               <th>Category</th>
               <th>Price</th>
               <th>Quantity</th>
@@ -50,12 +50,12 @@ const ProductList = () => {
               <tr key={product._id}>
                 <td>{index+1}</td>
                 <td><img src={product.imageUrl} alt="" /></td>
-                <td>{product.title}</td>
-                <td>{product.category}</td>
+                <td>{product.brand}</td>
+                <td>{product.topCategory}</td>
                 <td>{product.price}</td>
                 <td>{product.quantity}</td>
-                <td><button className="delete-btn">DELETE</button>
-                  <buuton className="delete-btn">DETAILS</buuton></td>
+                <td><button className="btn delete">DELETE</button>
+                  <buuton className="btn details" onClick={() => handleCardClick(product._id)}>DETAILS</buuton></td>
               </tr>
             ))}
 

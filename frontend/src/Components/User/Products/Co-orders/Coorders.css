@@ -1,8 +1,8 @@
 .co-section {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-  gap: 25px;
-  margin: 50px;
+ display: grid;
+  grid-template-columns: repeat(4, 1fr); /* always 4 cards per row */
+  gap: 15px;  /* smaller gap */
+  margin: 40px;
 }
 
 .co-header{
@@ -12,13 +12,15 @@
     margin-bottom: 10px;
 }
 .co-card {
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+   background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
   overflow: hidden;
   text-align: center;
   transition: transform 0.3s ease;
   cursor: pointer;
+  display: flex;
+  flex-direction: column;
 }
 
 .co-card:hover {
@@ -27,18 +29,19 @@
 
 .co-card img {
   width: 100%;
-  height: 320px;
+   height: 450px;     
   object-fit: cover;
+  object-position: top;
 }
 
 .co-card h3 {
   font-size: 18px;
   font-weight: 600;
-  margin: 15px 0 5px;
+    margin: 10px 0 4px;
 }
 
 .co-card .price {
   font-size: 16px;
   color: #555;
-  margin-bottom: 15px;
+  margin-bottom: 12px;
 }

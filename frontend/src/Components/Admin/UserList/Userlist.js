@@ -24,7 +24,9 @@ const Userlist = () => {
         fetchUserList();
     }, []);
     return (
-        <div className="userlist-container">
+        <div>
+            <h1>Customers List</h1>
+            <div className="userlist-container">
             <table className="userlist-table">
                 <thead>
                     <tr>
@@ -56,6 +58,8 @@ const Userlist = () => {
                 </tbody>
             </table>
         </div>
+        </div>
+        
     )
 }
 

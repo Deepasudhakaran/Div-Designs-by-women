@@ -4,9 +4,13 @@ import ProductList from '../../Components/Admin/ProductList/ProductList'
 
 const AdmiProductListPage = () => {
   return (
-    <div>
+    <div className="admin-grid-container">
+      <div  className="admin-navbar-section">
         <AdminNavbar/>
+      </div>
+      <div className="admin-content-section">
         <ProductList/>
+      </div>
     </div>
   )
 }

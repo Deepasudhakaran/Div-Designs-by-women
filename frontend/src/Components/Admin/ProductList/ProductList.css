@@ -1,6 +1,6 @@
- .main {
+ /* .main {
       flex: 1;
-      padding: 20px;
+      padding: 10px;
     }
 
     .main h1 {
@@ -33,9 +33,9 @@
       height: 40px;
       border-radius: 50%;
       object-fit: cover;
-    }
+    } */
 
-    .delete-btn {
+ /* .delete-btn {
       padding: 6px 12px;
       border: 1px solid #007bff;
       color: #007bff;
@@ -50,7 +50,91 @@
       background: #007bff;
       color: #fff;
     }
+ */
 
 
 
-    
+
+
+
+
+
+ .main {
+   padding: 30px;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+ }
+
+ .main h1 {
+   font-size: 26px;
+   margin-bottom: 20px;
+   color: #333;
+ }
+
+ .product-table {
+   width: 90%;
+   border-collapse: collapse;
+   background: #fff;
+   border-radius: 8px;
+   overflow: hidden;
+   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+
+ }
+
+ .product-table th,
+ .product-table td {
+   padding: 12px 15px;
+   text-align: center;
+   border-bottom: 1px solid #eee;
+   vertical-align: middle;
+ }
+
+ .product-table th {
+   background: #5e5d5d;
+   color: white;
+   font-weight: 600;
+   font-size: 15px;
+ }
+
+ .product-table td img {
+   width: 40px;
+   height: 40px;
+   border-radius: 50%;
+   object-fit: cover;
+ }
+
+ .product-table tr:hover {
+   background-color: #f9f9f9;
+ }
+ .action-cell {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   gap: 10px;
+ }
+
+ .btn {
+   padding: 6px 14px;
+   border: none;
+   border-radius: 5px;
+   cursor: pointer;
+   font-size: 14px;
+   font-weight: 500;
+   transition: all 0.3s ease;
+   color: #fff;
+   white-space: nowrap;
+ }
+
+ .btn.delete {
+   background-color: #e74c3c;
+ }
+
+ .btn.details {
+   background-color: #3498db;
+ }
+
+ .btn:hover {
+   transform: scale(1.05);
+   opacity: 0.9;
+ }

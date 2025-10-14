@@ -16,6 +16,10 @@ import BestsellerPage from '../Pages/UserPage/BestsellerPage';
 import MaternityPage from '../Pages/UserPage/MaternityPage';
 import CoorderPage from '../Pages/UserPage/CoorderPage';
 import SareePage from '../Pages/UserPage/SareePage';
+import FrockPage from '../Pages/UserPage/FrockPage';
+import KaftanPage from '../Pages/UserPage/KaftanPage';
+import NewLaunchesPage from '../Pages/UserPage/NewLaunchesPage';
+import ProductDeatilsPage from '../Pages/UserPage/ProductDeatilsPage';
 
 
 
@@ -27,16 +31,21 @@ const Userrouter = () => {
         <Route path="/login" element={<Login />} />
         <Route path='/' element={<HomePage />} />
         <Route path='/Collections' element={<CollectionPage />} />
-        <Route path='/saree' element={<SareePage />} />
-        <Route path='/products/:id' element={<ProductDetails />} />
+        <Route path='/products/:id' element={<ProductDeatilsPage />} />
         <Route path='/Privacy-policy' element={<PrivacypolicyPage />} />
         <Route path='/refund-policy' element={<RefundpolicyPage />} />
         <Route path='/shipping-policy' element={<ShippingPolicyPage />} />
         <Route path='/terms-service' element={<TermsOfService />} />
         <Route path='/about' element={<AboutPage />} />
+
+         <Route path='/saree' element={<SareePage />} />
         <Route path='/bestseller' element={<BestsellerPage />} />
         <Route path='/co-order' element={<CoorderPage />} />
         <Route path='/maternity' element={<MaternityPage />} />
+        <Route path='/frock' element={<FrockPage />} />
+        <Route path='/kaftan' element={<KaftanPage />} />
+        <Route path='/newlaunches' element={<NewLaunchesPage />} />
+
       </Routes>
     </div>
   )

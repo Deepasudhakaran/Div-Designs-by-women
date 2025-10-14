@@ -30,3 +30,21 @@ export const getproducs = async() =>{
         throw error;
     }
 };
+
+export const getDashBoard = async() =>{
+    try{
+        const response = await AdminInstances.get('/stats');
+        return response.data;
+    } catch (error){
+        throw error;
+    }
+};
+
+export const ProductDetails = async (id) => {
+  try {
+    const response = await AdminInstances.get(`/productsdetails/${id}`);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};

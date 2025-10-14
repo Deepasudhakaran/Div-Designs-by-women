@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import './Saree.css'
-import { getproductlist } from '../../../Services/UserApi';
+import { getproductlist } from '../../../../Services/UserApi';
 import { useNavigate } from 'react-router-dom';
 
 const Saree = () => {
@@ -10,15 +10,25 @@ const Saree = () => {
   const fetchProductList = async () => {
     try {
       const response = await getproductlist();
+      let sareeProducts = [];
 
-      if (response && response.products) {
-        setproductList(response.products);
+      if (response && response.products) { 
+
+        sareeProducts = response.products;
       } else if (Array.isArray(response)) {
-        // if API directly returns array
-        setproductList(response);
+        sareeProducts = response;
       } else {
         console.error('Product list not available :', response);
       }
+
+
+      const sarees = sareeProducts.filter(
+        (product) => product.topCategory && product.topCategory.toLowerCase() === 'saree'
+      );
+
+      setproductList(sarees);
+
+
     } catch (error) {
       console.error('Error fetching post list:', error.message);
 
@@ -40,7 +50,7 @@ const Saree = () => {
             onClick={() => handleCardClick(product._id)}
             style={{ cursor: 'pointer' }}>
             <img src={product.imageUrl} alt={product.title} />
-            <h3>{product.title}</h3>
+            <h3>{product.brand}</h3>
             <p className="price">From Rs. {product.price}</p>
           </div>
         ))}

@@ -7,5 +7,7 @@ router.post('/addproduct', adminController.addProduct)
 
 router.get('/users', adminController.getuserList);
 router.get('/getproducts', adminController.getAdminProductList)
+router.get('/stats' , adminController.getDashboard);
+router.get("/productsdetails/:id", adminController.getAdminProductDetails);
 
 module.exports = router;  

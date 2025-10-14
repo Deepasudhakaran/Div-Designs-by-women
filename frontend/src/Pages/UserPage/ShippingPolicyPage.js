@@ -1,6 +1,6 @@
 import React from 'react'
 import Navbar from '../../Components/User/Navbar/Navbar'
-import Shipping from '../../Components/User/ShippingPolicy/Shipping'
+import Shipping from '../../Components/User/Policy/ShippingPolicy/Shipping'
 import Footer from '../../Components/User/Footer/Footer'
 
 const ShippingPolicyPage = () => {

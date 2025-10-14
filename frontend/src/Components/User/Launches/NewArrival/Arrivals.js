@@ -1,9 +1,14 @@
 import React from 'react'
 import './Arrivals.css'
+import { useNavigate } from 'react-router-dom'
 const Arrivals = () => {
+  const navigate = useNavigate();
+  const handlearrivalclick = () => {
+    navigate('/newlaunches')
+  }
   return (
     <div>
-      <h1 className='product-heading'>New Launches</h1>
+      <h1 className='product-heading'>New Arrivals</h1>
       <section class="product-section">
         <div class="product-card">
           <img src="https://assets.myntassets.com/dpr_1.5,q_30,w_400,c_limit,fl_progressive/assets/images/2024/OCTOBER/21/6yluxQL3_d01b23632c1c409ba30c65d6ecb9ca15.jpg" alt="Anika" />
@@ -29,6 +34,7 @@ const Arrivals = () => {
           <p class="price">From Rs. 1,249.00</p>
         </div>
       </section>
+      <button className='arrival-button' onClick={handlearrivalclick}>View all</button>
     </div>
   )
 }

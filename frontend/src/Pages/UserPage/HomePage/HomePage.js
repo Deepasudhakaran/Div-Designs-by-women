@@ -1,9 +1,9 @@
 import React from 'react'
 import Home from '../../../Components/User/Home/Home';
 import Navbar from '../../../Components/User/Navbar/Navbar';
-import Arrivals from '../../../Components/User/NewArrival/Arrivals';
-import Collection from '../../../Components/User/Collection/Collection';
+import Arrivals from '../../../Components/User/Launches/NewArrival/Arrivals';
 import Footer from '../../../Components/User/Footer/Footer';
+import HomeCollection from '../../../Components/User/Collections/HomeCollection/HomeCollection';
 
 const HomePage = () => {
   return (
@@ -11,7 +11,7 @@ const HomePage = () => {
         <Navbar/>
         <Home/>
         <Arrivals/>
-        <Collection/>
+        <HomeCollection/>
         <Footer/>
     </div>
   )

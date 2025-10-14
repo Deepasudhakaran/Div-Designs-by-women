@@ -1,0 +1,55 @@
+.HomeCollection-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 40px;
+  margin: 60px;
+}
+
+.HomeCollection-head {
+  text-align: left;
+  margin-top: 60px;
+  margin-bottom: 40px;
+  margin: 40px;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+.HomeCollection-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.HomeCollection-card:hover {
+  transform: translateY(-8px);
+  transform: scale(1.1);
+}
+
+.HomeCollection-card img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  object-position: top;
+
+}
+
+.HomeCollection-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 15px 0 5px;
+}
+
+.collection-button {
+  color: #fdf9f9;
+  border-radius: 5px;
+  background-color: #555;
+  padding: 14px;
+  width: 100px;
+}
+
+.collection-button:hover {
+  background-color: rgb(50, 48, 48);
+}

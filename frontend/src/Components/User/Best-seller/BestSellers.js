@@ -40,7 +40,7 @@ const BestSellers = () => {
             onClick={() => handleCardClick(product._id)}
             style={{ cursor: 'pointer' }}>
             <img src={product.imageUrl} alt={product.title} />
-            <h3>{product.title}</h3>
+            <h3>{product.brand}</h3>
             <p className="price">From Rs. {product.price}</p>
           </div>
         ))}

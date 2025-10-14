@@ -6,14 +6,12 @@ const UserRegisterModel = require('../Models/UserRegister.model');
 
 exports.addProduct = async (req, res) => {
     try {
-        const { imageUrl, brand, title, color,
+        const { imageUrl, imageUrl2,brand, title, color,
             quantity,
             price,
             discountedPrice,
             discountPercentage,
             topCategory,
-            secondCategory,
-            thirdCategory,
             description,
             sizeS,
             sizeM,
@@ -21,6 +19,7 @@ exports.addProduct = async (req, res) => {
         } = req.body
         const product = new productModel({
             imageUrl,
+            imageUrl2,
             brand,
             title,
             color,
@@ -29,8 +28,6 @@ exports.addProduct = async (req, res) => {
             discountedPrice,
             discountPercentage,
             topCategory,
-            secondCategory,
-            thirdCategory,
             description,
             sizeS,
             sizeM,
@@ -53,7 +50,6 @@ exports.getuserList = async (req, res) =>{
     }
 };
 
-
 exports.getAdminProductList = async (req, res) =>{
   try{
     const products = await ProductModel.find();
@@ -62,5 +58,33 @@ exports.getAdminProductList = async (req, res) =>{
     console.error('Error fetching product list :', error.message);
     res.status(500).json({message :'Internal Server Error'})
     
+  }
+};
+
+exports.getDashboard = async (req, res) =>{
+  try{
+    const totalUsers = await UserRegisterModel.countDocuments();
+    const totalProduct = await productModel.countDocuments();
+    res.status(200).json({ totalUsers,
+        Products : totalProduct
+    })
+  }catch{
+    console.error('Error fetching product list :', error.message);
+    res.status(500).json({message :'Internal Server Error'})
+    
+  }
+};
+
+
+exports.getAdminProductDetails = async (req, res) => {
+  try {
+    const product = await productModel.findById(req.params.id);
+    if (!product) {
+      return res.status(404).json({ error: "Details not found" });
+    }
+    res.json({ details: product });
+  } catch (error) {
+    console.error("Error fetching product details:", error.message);
+    res.status(500).json({ error: "Internal Server Error" });
   }
 };

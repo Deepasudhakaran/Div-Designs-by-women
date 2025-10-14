@@ -6,13 +6,6 @@ import { useParams } from 'react-router-dom';
 const ProductDetails = () => {
     const [mainImage, setMainImage] = useState("/images/dress1.jpg"); // default image
     const [productDetails, setProductDetails] = useState({});
-    const thumbnails = [
-        "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSHBa5IJ7N1dMo_TOVu1dtZKvxP3yW3aH_MRToZ0ZFB8LNWPH5LXbGezC01qqBfJxrhmJ_UrGTWVCwmFEdDK9AFsax_pdgVRJwo7l8W-rGECqpQTSmy0nqdYA",
-        "/images/dress2.jpg",
-        "/images/dress3.jpg",
-        "/images/dress4.jpg",
-        "/images/dress5.jpg",
-    ];
     const { id } = useParams();
     const [quantity, setQuantity] = useState(1);
 
@@ -21,35 +14,47 @@ const ProductDetails = () => {
             const response = await getProductDetails(id);
             if (response && response.details) {
                 setProductDetails(response.details);
+                if (response.details.imageUrl) {
+                    setMainImage(response.details.imageUrl);
+                } else if (response.details.imageUrl2) {
+                    setMainImage(response.details.imageUrl2);
+                }
             } else {
                 console.error("Details not available:", response);
             }
-        } catch (error) {
+        }catch(error) {
             console.error("Error fetching product details:", error.message);
         }
     };
-
     useEffect(() => {
         fetchProductDetails();
     }, [id]);
-
-
     return (
         <div>
             <div className="product-page">
                 <div className="image-section">
-                    <img src='https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSHBa5IJ7N1dMo_TOVu1dtZKvxP3yW3aH_MRToZ0ZFB8LNWPH5LXbGezC01qqBfJxrhmJ_UrGTWVCwmFEdDK9AFsax_pdgVRJwo7l8W-rGECqpQTSmy0nqdYA' alt="Product" className="main-image" />
+                    <img src={mainImage} alt="Product" className="main-image" />
                     <div className="thumbnail-row">
-                        {thumbnails.map((thumb, i) => (
+
+                        {productDetails.imageUrl && (
                             <img
-                                key={i}
-                                src={thumb}
-                                alt="Thumbnail"
-                                className={`thumbnail ${mainImage === thumb ? "active" : ""}`}
-                                onClick={() => setMainImage(thumb)}
+                                src={productDetails.imageUrl}
+                                alt="Thumbnail 1"
+                                className={`thumbnail ${mainImage === productDetails.imageUrl ? "active" : ""}`}
+                                onClick={() => setMainImage(productDetails.imageUrl)}
                             />
-                        ))}
+                        )}
+                        {productDetails.imageUrl2 && (
+                            <img
+                                src={productDetails.imageUrl2}
+                                alt="Thumbnail 2"
+                                className={`thumbnail ${mainImage === productDetails.imageUrl2 ? "active" : ""}`}
+                                onClick={() => setMainImage(productDetails.imageUrl2)}
+                            />
+                        )}
                     </div>
+
+
                 </div>
                 <div className="details-section">
                     <h4>WARDROBE BY DEEPU</h4>
@@ -59,8 +64,6 @@ const ProductDetails = () => {
                         <span className="sale">Sale</span>
                     </p>
                     <p className="tax">Taxes included. Shipping calculated at checkout.</p>
-
-                    {/* SIZE SELECTION */}
                     <p className="label">Size</p>
                     <div className="size-options">
                         {["XS", "S", "M", "L", "XL", "2XL", "3XL"].map((size) => (
@@ -73,8 +76,6 @@ const ProductDetails = () => {
                         <span className="label">Color :</span>
                         <span > {productDetails.color}</span>
                     </p>
-
-                    {/* QUANTITY */}
                     <p className="label">Quantity</p>
                     <div className="quantity-control">
                         <button onClick={() => setQuantity(quantity > 1 ? quantity - 1 : 1)}>
@@ -128,6 +129,33 @@ const ProductDetails = () => {
                                 Return and Replacement</summary>
                             <div class="content">
                                 <p>Delivered within 7-10 business days.</p>
+                                <h3>Returns:</h3>
+                                <p>We regret to inform you that we do not offer a return
+                                    option for any of our products. We encourage you to carefully
+                                    review your order before making a purchase.</p>
+                                <h3>Replacements:</h3>
+                                <p>We provide replacement options for products that arrive damaged.
+                                    If you receive a damaged item, please follow these steps:</p>
+                                <ol>
+                                    <li>
+                                        <dl>
+                                            <dt><b>Report the Issue :</b></dt>
+                                            <dd>Contact our customer service team within 48 hours of receiving the damaged product.</dd>
+                                        </dl>
+                                    </li>
+                                    <li>
+                                        <dl>
+                                            <dt><b>Assessment :</b></dt>
+                                            <dd>Our team will review your report and the provided evidence to assess the damage.</dd>
+                                        </dl>
+                                    </li>
+                                    <li>
+                                        <dl>
+                                            <dt><b>Replacement Approval: </b></dt>
+                                            <dd>Once your claim is approved, we will arrange for a replacement of the damaged product. Please note that replacement requests are subject to product availability.</dd>
+                                        </dl>
+                                    </li>
+                                </ol>
                             </div>
                         </details>
                         <details>
