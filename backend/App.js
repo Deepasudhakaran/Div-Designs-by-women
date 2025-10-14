@@ -10,17 +10,14 @@ const AdminRouter = require('./Routes/AdminRoutes'); // only if exists
 
 const app = express();
 
-// Middleware
 app.use(cors());
 app.use(express.json());
 app.use(bodyParser.json());
 
-// Connect to DB
 connectDB();
 
-// Routes
 app.use('/users', UserRouter);
-app.use('/admin', AdminRouter); // comment this if file not ready
+app.use('/admin', AdminRouter); 
 
 const PORT = process.env.PORT || 8080;
 app.listen(PORT, () => {
